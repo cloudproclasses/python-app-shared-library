@@ -1,3 +1,4 @@
+
 @Library('ci-library@main') _
 
 pipeline {
@@ -10,6 +11,14 @@ pipeline {
         TAG = "${BUILD_NUMBER}"
     }
 
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
                 script {
@@ -21,13 +30,13 @@ pipeline {
                         '''
                     )
                 }
-             }
-          }
+            }
+        }
 
         stage('Unit Tests') {
             steps {
                 script {
-                     runTests(
+                    runTests(
                         appName: APP_NAME,
                         testCommand: '.venv/bin/python -m pytest -v'
                     )
