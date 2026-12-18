@@ -6,7 +6,7 @@ pipeline {
 
     environment {
         APP_NAME = 'python-app'
-        IMAGE = 'yourusername/python-app'
+        IMAGE = 'haroonf8/python-app'
         TAG = "${BUILD_NUMBER}"
     }
 
