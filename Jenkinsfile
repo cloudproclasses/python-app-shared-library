@@ -10,25 +10,26 @@ pipeline {
         TAG = "${BUILD_NUMBER}"
     }
 
-    stages {
-
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
                 script {
                     buildApp(
                         appName: APP_NAME,
-                        buildCommand: 'pip install -r requirements.txt'
+                        buildCommand: '''
+                            python3 -m venv .venv
+                            .venv/bin/pip install -r requirements.txt
+                        '''
                     )
                 }
-            }
-        }
+             }
+          }
 
-        stage('Test') {
+        stage('Unit Tests') {
             steps {
                 script {
-                    runTests(
+                     runTests(
                         appName: APP_NAME,
-                        testCommand: 'pytest'
+                        testCommand: '.venv/bin/python -m pytest -v'
                     )
                 }
             }
